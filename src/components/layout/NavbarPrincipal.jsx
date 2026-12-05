@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Navbar, Nav, Container, Button } from "react-bootstrap";
 import Logo from "../ui/Logo";
+import BotonNotificaciones from "../notificaciones/BotonNotificaciones";
 
 const NavbarPrincipal = ({
   seccionActiva,
@@ -86,6 +87,8 @@ const NavbarPrincipal = ({
             <span className="navbar-user ms-md-3 my-2 my-md-0">
               {usuarioLogueado?.nombre}
             </span>
+
+            <BotonNotificaciones />
 
             <Button
               variant="outline-light"

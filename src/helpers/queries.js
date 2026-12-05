@@ -251,3 +251,25 @@ export const eliminarCuotaApi = async (id) => {
     return {};
   }
 };
+
+// ===== NOTIFICACIONES =====
+
+export const registrarSuscripcionApi = async (suscripcion) => {
+  const res = await fetch(`${API_URL}/notificaciones/suscripcion`, {
+    method: "POST",
+    headers: headersConToken(),
+    body: JSON.stringify(suscripcion),
+  });
+
+  return await handleResponse(res);
+};
+
+export const eliminarSuscripcionApi = async (endpoint) => {
+  const res = await fetch(`${API_URL}/notificaciones/suscripcion`, {
+    method: "DELETE",
+    headers: headersConToken(),
+    body: JSON.stringify({ endpoint }),
+  });
+
+  return await handleResponse(res);
+};
